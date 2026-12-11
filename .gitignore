@@ -22,8 +22,9 @@
 /doc/make_tables.R
 /doc/fig/
 /doc/supplement.md
-# the manuscript and Word lock files
+# the manuscript (Word and PDF) and Word lock files
 /doc/ConflictEAMs*.docx
+/doc/ConflictEAMs*.pdf
 ~$*
 .DS_Store
 .Rhistory

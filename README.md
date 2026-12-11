@@ -88,7 +88,6 @@ What was checked when the archive was built (2026-11-07):
   - changed by the subject-level predictives, which replaced the earlier population-level ones: the delta and CAF grids, and three best5 picks (ANT CAF row WDM VcSc → BiVc; Simon WDM BiSc → Bi in the delta row and → BiVc in the CAF row);
   - changed by the restricted Simon LNR refits (S3): grid_dic_Simon and models6_Simon (the LNR MciSci panel); grid_dic_ANT and grid_dic_Stroop move slightly through the shared colour scale.
 - **Online record alone** (rechecked 2026-11-13). The data record's bundles (`local_only/tools/stage_online.sh`), unpacked into an empty folder with only `code/` and `recovery/` added, render all 22 data figures of the paper and the supplement pixel-identical (0 differing pixels) to those in `figures/`. The paper's Figure 14 (`attention_control.pdf`, added 2026-11-16) is a diagram drawn from schematic values and needs only the code.
-- **Recovery tables.** The legacy-sampler comparison columns were removed.
 
 ## Licences
 
