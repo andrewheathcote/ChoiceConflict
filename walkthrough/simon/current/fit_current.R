@@ -1,8 +1,8 @@
 ## Current-DMC2 route, step 2 (optional, computes a new posterior): fit the Simon RDM_ViSi with current DMC2, using the
 ## paper's data, prior and stopping rule.
-##   Rscript walkthrough/simon/current/fit_current.R [cores]       (default 6: one per chain)
-## Writes <CC_REFITS, default refits>/Simon_RDM_ViSi_current.RData and Simon_RDM_ViSi_current.json; never overwrites a
-## finished fit. Run current/check_current.R first.
+##   Rscript --vanilla walkthrough/simon/current/fit_current.R [cores]       (default 6: one per chain)
+## Writes <CC_REFITS, default refits>/Simon_RDM_ViSi_current.RData and Simon_RDM_ViSi_current.json; refuses to start if
+## either (or a .tmp checkpoint) exists. Loads DMC2 through guard.R. Run current/check_current.R first.
 ## Settings, as in the run recorded in evidence/current-refit/ (Codex, 14 December 2026, its fit_current.R; only the
 ## paths differ here): seed 131447, six chains, 1/60 s RT resolution, fit() (not hardfit()), preburn 50 iterations,
 ## burn until mean split Rhat < 1.1 over alpha and mu, adapt until 150 unique particles, sample until at least 1,000
@@ -15,13 +15,16 @@ ROOT <- normalizePath(Sys.getenv("CC_ROOT", file.path(HERE, "..", "..", "..")), 
 SRC <- read.delim(file.path(HERE, "DMC2_SOURCE.txt"), sep = "=", header = FALSE, col.names = c("k", "v"), quote = "")
 SHA <- SRC$v[SRC$k == "commit"]
 LIB <- file.path(Sys.getenv("CC_LIB", file.path(ROOT, "lib")), paste0("dmc2-", substr(SHA, 1, 8)))
-if (!identical(readLines(file.path(LIB, "DMC2_SHA.txt"))[1], SHA)) stop("DMC2 ", SHA, " is not installed in ", LIB, ": run current/install_dmc2.sh")
-suppressPackageStartupMessages(library(DMC2, lib.loc = LIB))
-stopifnot(!("EMC2" %in% loadedNamespaces()))
 a <- commandArgs(TRUE); cores <- if (length(a)) as.integer(a[1]) else 6L
 OUT <- Sys.getenv("CC_REFITS", file.path(ROOT, "refits")); dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 dst <- file.path(OUT, "Simon_RDM_ViSi_current.RData"); rec <- sub("RData$", "json", dst)
-if (file.exists(rec) && isTRUE(jsonlite::read_json(rec)$status == "returned")) stop(dst, " is finished: never overwrite a fit")
+## Never write over an existing fit or record, whatever its status: each is checked on its own, before anything else
+## runs. There is no resume: to fit again, set CC_REFITS to a new folder (or move both files away).
+for (f in c(dst, rec)) if (file.exists(f) || file.exists(paste0(f, ".tmp")))
+  stop(f, " (or its .tmp) already exists: nothing was run. Set CC_REFITS to a new folder, or move the old files away.")
+source(file.path(HERE, "..", "guard.R"))
+stop_if_failed(guard_build("DMC2", LIB, file.path(LIB, sprintf("DMC2_%s.tar.gz", substr(SHA, 1, 8))), SRC$v[SRC$k == "md5"], SHA))
+stopifnot(!("EMC2" %in% loadedNamespaces()), requireNamespace("jsonlite", quietly = TRUE))
 source(file.path(HERE, "build_current_simon.R"))
 ev <- new.env(); load(file.path(ROOT, "inputs", "data", "Simon", "dat.RData"), envir = ev); dat <- ev$dat
 seed <- 131447L; set.seed(seed)

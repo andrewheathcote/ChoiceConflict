@@ -1,4 +1,5 @@
 "group","check","expected","observed","pass"
+"identity","SHA-256 available (R >= 4.5.0); otherwise size and MD5 only","TRUE","TRUE",TRUE
 "identity","inputs/data/Simon/dat.RData size","1228033","1228033",TRUE
 "identity","inputs/data/Simon/dat.RData MD5","d86f215e010579d45a89357fe730a1cf","d86f215e010579d45a89357fe730a1cf",TRUE
 "identity","inputs/data/Simon/dat.RData SHA-256","2580b7fa511f08af07cca673b3a91bbe05b9083b47b0854fa41a759433113dcf","2580b7fa511f08af07cca673b3a91bbe05b9083b47b0854fa41a759433113dcf",TRUE
@@ -23,8 +24,13 @@
 "identity","builds/EMC2_3c1bcaf1.tar.gz size","8324411","8324411",TRUE
 "identity","builds/EMC2_3c1bcaf1.tar.gz MD5","0e7043272101f7e85d4de0831eadc7f2","0e7043272101f7e85d4de0831eadc7f2",TRUE
 "identity","builds/EMC2_3c1bcaf1.tar.gz SHA-256","b0e8af0a54176e42d284f061df3eff93ebba28f945d67a1a07fc84947571d08a","b0e8af0a54176e42d284f061df3eff93ebba28f945d67a1a07fc84947571d08a",TRUE
-"build","predictive build installed (lib/3c1bcaf1/EMC2_SHA.txt)","3c1bcaf1e2541a007c7057966a6bd663788ad0b7","3c1bcaf1e2541a007c7057966a6bd663788ad0b7",TRUE
-"build","installed EMC2 loads","TRUE","TRUE",TRUE
+"build","startup: no user or site startup files (Rscript --vanilla)","TRUE","TRUE",TRUE
+"build","preloaded: EMC2 not already loaded from elsewhere","not loaded, or <archive>/lib/3c1bcaf1/EMC2","not loaded",TRUE
+"build","tarball: EMC2_3c1bcaf1.tar.gz MD5","0e7043272101f7e85d4de0831eadc7f2","0e7043272101f7e85d4de0831eadc7f2",TRUE
+"build","marker: EMC2_SHA.txt","3c1bcaf1e2541a007c7057966a6bd663788ad0b7","3c1bcaf1e2541a007c7057966a6bd663788ad0b7",TRUE
+"build","namespace: loaded from the isolated library","<archive>/lib/3c1bcaf1/EMC2","<archive>/lib/3c1bcaf1/EMC2",TRUE
+"build","compiled: DLL loaded from the isolated library","<archive>/lib/3c1bcaf1/EMC2/libs/...","<archive>/lib/3c1bcaf1/EMC2/libs/EMC2.so",TRUE
+"build","source: R functions identical to the tarball's","685 of 685","685 of 685",TRUE
 "spec","variant","RDM_ViSi","RDM_ViSi",TRUE
 "spec","subject parameters","B     B_lRd v     v_lMd v_iMd s_lMd s_iMd t0   ","B     B_lRd v     v_lMd v_iMd s_lMd s_iMd t0   ",TRUE
 "spec","formulas","B ~ lR      v ~ lM + iM s ~ lM + iM t0 ~ 1      A ~ 1      ","B ~ lR      v ~ lM + iM s ~ lM + iM t0 ~ 1      A ~ 1      ",TRUE

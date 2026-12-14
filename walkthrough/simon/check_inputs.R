@@ -1,9 +1,10 @@
 ## Checks that the inputs of the Simon redraw are the archived ones and are complete. No simulation, no fitting.
-##   Rscript walkthrough/simon/check_inputs.R
+##   Rscript --vanilla walkthrough/simon/check_inputs.R
 ## Each check is one row of walkthrough/simon/output/checks.csv (expected, observed, pass). The script writes every row,
 ## then stops with an error if any check failed, so a zero exit status means every check passed.
 ##   identity    each redraw file matches MANIFEST.csv (size, MD5, SHA-256 where R has tools::sha256sum)
-##   build       the installed predictive build is EMC2 3c1bcaf1 (builds/BUILDS.csv) and is the one that made the predictives
+##   build       the EMC2 namespace actually loaded is build 3c1bcaf1 from its isolated library (guard.R: start-up,
+##               preloading, tarball, marker, namespace and DLL paths, R source identity), the build that made the predictives
 ##   spec        the archived specification is RDM_ViSi with the expected parameters, contrasts, constants, prior and RT resolution
 ##   data        518 participants, 50,884 trials, two colours by two positions
 ##   predictive  each of the three predictive files holds 100 complete draws of the observed design (every participant x
@@ -28,7 +29,8 @@ finish <- function() {
 }
 
 ## identity: the files the redraw reads
-has_sha <- exists("sha256sum", asNamespace("tools"))
+has_sha <- exists("sha256sum", asNamespace("tools"))     # R >= 4.5.0; older R checks size and MD5 only, and says so
+chk("identity", "SHA-256 available (R >= 4.5.0); otherwise size and MD5 only", TRUE, has_sha, TRUE)
 for (i in which(M$set == "redraw")) {
   m <- M[i, ]; f <- file.path(ROOT, m$path)
   if (!file.exists(f)) { chk("identity", paste(m$path, "present"), TRUE, FALSE); next }
@@ -38,12 +40,15 @@ for (i in which(M$set == "redraw")) {
 }
 if (any(!vapply(R, function(r) r$pass, TRUE))) finish()     # nothing below is meaningful on the wrong files
 
-## build: the library the figure script will load
+## build: the namespace actually loaded is the predictive build (guard.R). This runs before anything reads an EMC2
+## object, because reading one loads EMC2 from wherever R finds it first.
+source(file.path(HERE, "guard.R"))
 B <- read.csv(file.path(ROOT, "builds", "BUILDS.csv"), stringsAsFactors = FALSE)
-want <- B$sha[B$sha8 == BUILD[["predict"]]]
-shaf <- file.path(LIBDIR, BUILD[["predict"]], "EMC2_SHA.txt")
-chk("build", "predictive build installed (lib/3c1bcaf1/EMC2_SHA.txt)", want, if (file.exists(shaf)) readLines(shaf)[1] else "not installed")
-if (file.exists(shaf)) chk("build", "installed EMC2 loads", TRUE, !inherits(try(use_build(BUILD[["predict"]]), silent = TRUE), "try-error"))
+G <- guard_build("EMC2", file.path(LIBDIR, BUILD[["predict"]]), file.path(ROOT, M$path[M$id == "build_predict"]),
+                 M$md5[M$id == "build_predict"], B$sha[B$sha8 == BUILD[["predict"]]])
+R <- c(R, split(G, seq_len(nrow(G))))
+for (i in seq_len(nrow(G))) cat(sprintf("%-5s %-10s %s\n", if (G$pass[i]) "ok" else "FAIL", "build", G$check[i]))
+if (!all(G$pass)) finish()                                  # nothing below is meaningful on the wrong build
 
 ## spec
 sp <- read_spec("Simon_RDM_ViSi")

@@ -1,9 +1,10 @@
 ## Convergence and precision diagnostics for a Simon RDM_ViSi fit: the paper's stopping rule, plus rank-normalised
 ## Rhat, bulk and tail ESS and the Monte Carlo standard error of the mean (posterior package; Vehtari et al., 2021) for
 ## the 8 group means, the 36 distinct covariance entries and the 4,144 subject parameters. No sampling.
-##   Rscript walkthrough/simon/diagnose_fit.R <fit.RData> <out dir> [current|historical]
+##   Rscript --vanilla walkthrough/simon/diagnose_fit.R <fit.RData> <out dir> [current|historical]
 ##     current     (default) a fit made by current/fit_current.R, read with DMC2 (lib/dmc2-2542b2b6)
 ##     historical  a fit made by code/02_fit/fit.R with set jm (or the archived original), read with EMC2 d0b6cf0b
+## The build is loaded and verified by guard.R before the fit is read; the script stops if the guard fails.
 ## Writes <out dir>/group-diagnostics.csv, subject-diagnostics.csv, stage-counts.csv and diagnostics-summary.json.
 ## Adapted from the Codex review's diagnose_current.R and diagnose_refit.R (14 December 2026): same computations,
 ## portable paths. The 1.01 and 400 counts in the summary are screens, not pass/fail criteria.
@@ -12,11 +13,18 @@ ROOT <- normalizePath(Sys.getenv("CC_ROOT", file.path(HERE, "..", "..")), mustWo
 a <- commandArgs(TRUE); if (length(a) < 2) stop("usage: diagnose_fit.R <fit.RData> <out dir> [current|historical]")
 fit_file <- a[1]; folder <- a[2]; route <- if (length(a) > 2) a[3] else "current"
 LIBS <- Sys.getenv("CC_LIB", file.path(ROOT, "lib"))
+source(file.path(HERE, "guard.R"))           # load the build through the guard: reading a fit loads its package
 if (route == "current") {
-  suppressPackageStartupMessages(library(DMC2, lib.loc = file.path(LIBS, "dmc2-2542b2b6"))); pkg <- "DMC2"
+  SRC <- read.delim(file.path(HERE, "current", "DMC2_SOURCE.txt"), sep = "=", header = FALSE, col.names = c("k", "v"), quote = "")
+  sha <- SRC$v[SRC$k == "commit"]; lib <- file.path(LIBS, paste0("dmc2-", substr(sha, 1, 8))); pkg <- "DMC2"
+  G <- guard_build(pkg, lib, file.path(lib, sprintf("DMC2_%s.tar.gz", substr(sha, 1, 8))), SRC$v[SRC$k == "md5"], sha)
 } else if (route == "historical") {
-  suppressPackageStartupMessages(library(EMC2, lib.loc = file.path(LIBS, "d0b6cf0b"))); pkg <- "EMC2"
+  B <- read.csv(file.path(ROOT, "builds", "BUILDS.csv"), stringsAsFactors = FALSE)
+  M5 <- read.table(file.path(ROOT, "builds", "MD5SUMS"), col.names = c("md5", "file"), stringsAsFactors = FALSE)
+  pkg <- "EMC2"; tb <- file.path(ROOT, "builds", "EMC2_d0b6cf0b.tar.gz")
+  G <- guard_build(pkg, file.path(LIBS, "d0b6cf0b"), tb, M5$md5[M5$file == basename(tb)], B$sha[B$sha8 == "d0b6cf0b"])
 } else stop("route must be current or historical")
+stop_if_failed(G)
 stopifnot(requireNamespace("posterior", quietly = TRUE), requireNamespace("jsonlite", quietly = TRUE))
 ns <- asNamespace(pkg)
 dir.create(folder, recursive = TRUE, showWarnings = FALSE)
@@ -29,6 +37,7 @@ report <- list(fit_file = basename(fit_file), route = route, package = pkg, pack
                chains = length(e), participants = e[[1]]$n_subjects, subject_parameters = length(e[[1]]$par_names),
                R = R.version.string, posterior_version = as.character(packageVersion("posterior")),
                sample_draws_per_chain = unname(counts[, "sample"]))
+report$build_guard <- sprintf("%d of %d checks passed (guard.R)", sum(G$pass), nrow(G))
 put <- function() jsonlite::write_json(report, file.path(folder, "diagnostics-summary.json"), pretty = TRUE, auto_unbox = TRUE, na = "null")
 if (any(counts[, "sample"] < 20)) { report$status <- "fewer than 20 sample draws per chain: not assessed"; put(); stop(report$status) }
 if (length(unique(counts[, "sample"])) != 1) { report$status <- "unequal sample counts: not assessed (no silent truncation)"; put(); stop(report$status) }

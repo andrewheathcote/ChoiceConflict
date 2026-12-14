@@ -7,8 +7,9 @@
 ## Design notes:
 ##   lR = latent response (the accumulator); lM = it matches the colour (RS), iM = it matches the position (IS).
 ##   ad = (-1/2, 1/2) on (FALSE, TRUE): v_lMd, v_iMd are match minus mismatch on log rate; s uses -ad, so s_iMd is
-##   mismatch minus match on log rate-sd (a negative s_iMd means more variability for the accumulator the position
-##   matches). s = 0 fixes the base log sd (sd 1); A = -Inf makes the RDM start point fixed (A = 0).
+##   mismatch minus match on log s, the diffusion coefficient (within-trial noise; the RDM has no between-trial rate
+##   variability), so a negative s_iMd means more noise for the accumulator the position matches. s = 0 fixes the base
+##   log s (s = 1); A = -Inf makes the RDM start point fixed (A = 0).
 ##   pre_transform exp on v_iMd: the sampled v_iMd is the log of the iM rate effect, so that effect is positive.
 ## Review prototype: express the paper's Simon RDM_ViSi directly in current DMC2.
 ## Requires the analysed Simon data. No legacy fit/specification object or fitting call.
