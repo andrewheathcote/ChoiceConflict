@@ -13,6 +13,10 @@
 !/figures/
 !/recovery/
 !/builds/
+!/walkthrough/
+
+# walkthrough outputs (downloads go to the archive paths above, which stay ignored)
+/walkthrough/*/output/
 
 # build tarballs: release assets of the software record, not in git
 /builds/*.tar.gz
