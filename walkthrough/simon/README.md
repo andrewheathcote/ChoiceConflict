@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Walkthrough version** | 0.2.1 (draft for review; `VERSION`, `CHANGELOG.md`) |
+| **Walkthrough version** | 0.2.2 (draft for review; `VERSION`, `CHANGELOG.md`) |
 | **Paper baseline** | ChoiceConflict release v1.3, commit `2d503a55c828f99e817bbeab123fb2547d85ee22`; software record [10.5281/zenodo.24200683](https://doi.org/10.5281/zenodo.24200683), data record [10.5281/zenodo.24195629](https://doi.org/10.5281/zenodo.24195629). Nothing in the baseline is changed by this folder. |
 | **Model** | `Simon_RDM_ViSi` (fit label `Simon_RDM_ViSi_jm`): racing diffusion model with the Vi and Si conflict mechanisms; 518 participants, 50,884 trials, 8 parameters per participant, 6 chains |
 | **Builds** | original fit EMC2 `d0b6cf0b`; predictives and figure EMC2 `3c1bcaf1`; current route DMC2 1.0.0 at `2542b2b6` (full hashes under "Versions") |
@@ -196,7 +196,8 @@ a promise for other hardware.
   load a package first. Scripts that use a build load it through `guard.R`, which fails if the EMC2 or DMC2 namespace
   actually in use is not the intended build: it checks that the package was not already loaded from elsewhere, that the
   namespace and its compiled code come from the build's own library, the library's marker, the source tarball's MD5,
-  and that every R function in the source tarball is identical to the loaded one. The archive's own scripts (the
+  and that every R function in the source tarball is identical to the loaded one. The compiled code is identified by
+  its location in the build's library; it is not compared byte for byte with a reference copy. The archive's own scripts (the
   figure script of route B, the fitting driver of route C) are run unchanged through `run_guarded.R`, which starts them
   in a fresh process whose only start-up file loads and verifies the build before the script begins.
 

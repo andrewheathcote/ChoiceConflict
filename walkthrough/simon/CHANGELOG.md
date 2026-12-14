@@ -2,6 +2,12 @@
 
 Versioned separately from the paper archive: the archive's releases (v1.3 is the paper baseline) are unchanged.
 
+## 0.2.2 (2026-12-14, draft for review)
+
+- README.md, prerequisites section: states that the build guard identifies the compiled code by its location in the
+  build's library and does not compare it byte for byte with a reference copy (the qualification Codex accepted in
+  its re-review of 0.2.0). No script changed.
+
 ## 0.2.1 (2026-12-14, draft for review; answers R1 of the Codex re-review of 0.2.0)
 
 - `check_prereqs.R`: SHA-256 support (`tools::sha256sum`, R >= 4.5.0) is an optional capability, as README.md says,
