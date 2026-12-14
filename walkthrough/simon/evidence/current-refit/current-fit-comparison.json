@@ -1,0 +1,141 @@
+{
+  "mechanism_coordinates": [
+    {
+      "reference": "paper_archive",
+      "variable": "mu:v_iMd",
+      "current_mean": -2.03808795078642,
+      "reference_mean": -2.04112212065408,
+      "difference_over_pooled_posterior_sd": 0.08280044942969834,
+      "difference_over_combined_mean_MCSE": 1.4272871156806133,
+      "current_over_reference_sd": 0.9443731565211683,
+      "current_rhat": 1.00861176749705,
+      "reference_rhat": 1.00795492681622,
+      "current_ess_bulk": 787.287427081849,
+      "reference_ess_bulk": 484.869883785951
+    },
+    {
+      "reference": "paper_archive",
+      "variable": "mu:s_iMd",
+      "current_mean": -0.24351164581357,
+      "reference_mean": -0.243294907287851,
+      "difference_over_pooled_posterior_sd": -0.027415767979548606,
+      "difference_over_combined_mean_MCSE": -0.7229122922065004,
+      "current_over_reference_sd": 0.9905853597392036,
+      "current_rhat": 1.00307655160145,
+      "reference_rhat": 1.00610457222132,
+      "current_ess_bulk": 1362.01937998693,
+      "reference_ess_bulk": 1421.99001532846
+    },
+    {
+      "reference": "fresh_historical_refit",
+      "variable": "mu:v_iMd",
+      "current_mean": -2.03808795078642,
+      "reference_mean": -2.03782062575253,
+      "difference_over_pooled_posterior_sd": -0.007417493822573173,
+      "difference_over_combined_mean_MCSE": -0.13828996146124478,
+      "current_over_reference_sd": 0.975036758022065,
+      "current_rhat": 1.00861176749705,
+      "reference_rhat": 1.00490321069265,
+      "current_ess_bulk": 787.287427081849,
+      "reference_ess_bulk": 625.289564922149
+    },
+    {
+      "reference": "fresh_historical_refit",
+      "variable": "mu:s_iMd",
+      "current_mean": -0.24351164581357,
+      "reference_mean": -0.243617431937728,
+      "difference_over_pooled_posterior_sd": 0.013598751261521599,
+      "difference_over_combined_mean_MCSE": 0.3690201410711952,
+      "current_over_reference_sd": 1.0232921279563736,
+      "current_rhat": 1.00307655160145,
+      "reference_rhat": 1.00428160665188,
+      "current_ess_bulk": 1362.01937998693,
+      "reference_ess_bulk": 1613.3346697762
+    }
+  ],
+  "largest_group_differences_by_reference": {
+    "paper_archive": [
+      {
+        "reference": "paper_archive",
+        "variable": "Sigma:v_iMd.v",
+        "current_mean": -0.0216118914266462,
+        "reference_mean": -0.0163311547513959,
+        "difference_over_pooled_posterior_sd": -0.16390407574541993,
+        "difference_over_combined_mean_MCSE": -1.4329289177870497,
+        "current_over_reference_sd": 0.970423466335909,
+        "current_rhat": 1.03561331273073,
+        "reference_rhat": 1.01928234862288,
+        "current_ess_bulk": 131.818138555513,
+        "reference_ess_bulk": 180.383168056332
+      },
+      {
+        "reference": "paper_archive",
+        "variable": "Sigma:s_lMd.v_iMd",
+        "current_mean": 0.0017890195085483,
+        "reference_mean": 8.08664608741692e-06,
+        "difference_over_pooled_posterior_sd": 0.1608338543207549,
+        "difference_over_combined_mean_MCSE": 1.377320438478984,
+        "current_over_reference_sd": 1.0341168442026145,
+        "current_rhat": 1.05313992712356,
+        "reference_rhat": 1.01586743410818,
+        "current_ess_bulk": 101.204500128485,
+        "reference_ess_bulk": 284.044299028768
+      },
+      {
+        "reference": "paper_archive",
+        "variable": "Sigma:s_lMd.v",
+        "current_mean": 0.0406986167333841,
+        "reference_mean": 0.0385642909457842,
+        "difference_over_pooled_posterior_sd": 0.15749871411942898,
+        "difference_over_combined_mean_MCSE": 1.3258035910938955,
+        "current_over_reference_sd": 0.9669047404529334,
+        "current_rhat": 1.02332623989124,
+        "reference_rhat": 1.03869095352051,
+        "current_ess_bulk": 154.746700075624,
+        "reference_ess_bulk": 133.460936522779
+      }
+    ],
+    "fresh_historical_refit": [
+      {
+        "reference": "fresh_historical_refit",
+        "variable": "Sigma:s_iMd.B",
+        "current_mean": 0.00857125931626872,
+        "reference_mean": 0.00930189490133916,
+        "difference_over_pooled_posterior_sd": -0.28491466217758527,
+        "difference_over_combined_mean_MCSE": -3.720584146498295,
+        "current_over_reference_sd": 1.018853213265557,
+        "current_rhat": 1.0243926605894,
+        "reference_rhat": 1.00838965921571,
+        "current_ess_bulk": 289.65333498719,
+        "reference_ess_bulk": 414.101616782583
+      },
+      {
+        "reference": "fresh_historical_refit",
+        "variable": "Sigma:s_lMd.v_lMd",
+        "current_mean": -0.0232803223392521,
+        "reference_mean": -0.018039505957936,
+        "difference_over_pooled_posterior_sd": -0.21206548431400332,
+        "difference_over_combined_mean_MCSE": -1.972829220269829,
+        "current_over_reference_sd": 1.0132036070834716,
+        "current_rhat": 1.02552491133852,
+        "reference_rhat": 1.01330095176929,
+        "current_ess_bulk": 154.342548585664,
+        "reference_ess_bulk": 200.74948715397
+      },
+      {
+        "reference": "fresh_historical_refit",
+        "variable": "Sigma:s_lMd.v",
+        "current_mean": 0.0406986167333841,
+        "reference_mean": 0.0379381963225374,
+        "difference_over_pooled_posterior_sd": 0.20775304414861467,
+        "difference_over_combined_mean_MCSE": 1.9575287681803697,
+        "current_over_reference_sd": 1.0052066772947108,
+        "current_rhat": 1.02332623989124,
+        "reference_rhat": 1.01062022489994,
+        "current_ess_bulk": 154.746700075624,
+        "reference_ess_bulk": 210.796936040848
+      }
+    ]
+  },
+  "note": "Descriptive sampled-coordinate/covariance comparison, not a global equivalence test or natural-scale population effect. MCSE comparisons depend on adequate mixing; retain all diagnostic limits."
+}

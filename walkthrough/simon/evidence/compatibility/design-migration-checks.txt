@@ -1,0 +1,6 @@
+list(priors = c(theta_mu_mean = TRUE, theta_mu_var = TRUE, theta_mu_invar = TRUE, 
+v = TRUE, A = TRUE), natural_map_max_difference = 0, raw_validity_attributes_identical = FALSE, 
+    effective_validity_equal = TRUE, legacy_maps_without_validity_attribute = 518L, 
+    current_invalid_posterior_mean_rows = 0L, migration_before = c(name = "EMC2"), 
+    migration_after = c(name = "DMC2"), numerical_samples_unchanged = TRUE, 
+    prior_unchanged = TRUE, method = "fixed-parameter comparison; no inference")

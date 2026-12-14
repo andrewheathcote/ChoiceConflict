@@ -1,0 +1,115 @@
+{
+  "chains": 6,
+  "participants": 518,
+  "subject_parameters": 8,
+  "R": "R version 4.6.0 (2026-04-24)",
+  "posterior_version": "1.7.0",
+  "stage_counts": [
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1067
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1067
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1067
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1067
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1067
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1067
+      }
+    ]
+  ],
+  "diagnostic_stage": "sample",
+  "diagnostic_draws_per_chain": [1067, 1067, 1067, 1067, 1067, 1067],
+  "note": "Historical stop rule and rank diagnostics are separate. No claim of posterior reproduction follows from process success.",
+  "group": {
+    "quantities": 44,
+    "rhat_max": 1.0918,
+    "rhat_over_1_01": 38,
+    "rhat_over_1_1": 0,
+    "ess_bulk_min": 50.5345,
+    "ess_tail_min": 140.5659,
+    "ess_bulk_under_400": 33,
+    "ess_tail_under_400": 13,
+    "diagnostic_NA": 0
+  },
+  "mechanism_coordinates": [
+    {
+      "variable": "mu:v_iMd",
+      "mean": -2.0411,
+      "median": -2.0404,
+      "sd": 0.0377,
+      "rhat": 1.008,
+      "ess_bulk": 484.8699,
+      "ess_tail": 1340.3108,
+      "mcse_mean": 0.0017,
+      "mcse_over_sd": 0.0453
+    },
+    {
+      "variable": "mu:s_iMd",
+      "mean": -0.2433,
+      "median": -0.2433,
+      "sd": 0.0079,
+      "rhat": 1.0061,
+      "ess_bulk": 1421.99,
+      "ess_tail": 2692.88,
+      "mcse_mean": 0.0002,
+      "mcse_over_sd": 0.0266
+    }
+  ],
+  "mechanism_note": "These are sampled hierarchical coordinates, not population-average natural-scale effects.",
+  "subject": {
+    "quantities": 4144,
+    "rhat_max": 1.0306,
+    "rhat_over_1_01": 266,
+    "rhat_over_1_1": 0,
+    "ess_bulk_min": 194.361,
+    "ess_tail_min": 95.703,
+    "ess_bulk_under_400": 13,
+    "ess_tail_under_400": 46,
+    "diagnostic_NA": 0
+  },
+  "historical": {
+    "mu_max": 1.093,
+    "alpha_max": 1.038,
+    "alpha_q99": 1.019,
+    "value": 1.093,
+    "paper_rule_met": true
+  },
+  "status": "sample diagnostics assessed on all six chains"
+}

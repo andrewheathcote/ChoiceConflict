@@ -1,0 +1,28 @@
+spec: Simon_RDM_ViSi
+set: jm
+label: Simon_RDM_ViSi_jm
+seed_label: jm
+seed: 131447
+chains: 6
+cores_per_chain: 1
+total_cores: 6
+rt_resolution: 1/60
+emc2_sha: d0b6cf0b17f3553026b727cca4e02d2c3b06d8b1
+driver: fit
+max_tries: 40
+thin_target: 0
+burn_criteria: mean_gd 1.1, omit_mpsrf TRUE, selection alpha/mu
+sample_criteria: max_gd 1.1, gd_quantile 0.99, omit_mpsrf TRUE, selection alpha/mu
+R: R version 4.6.0 (2026-04-24)
+host: (Apple M2 Max laptop; name removed)
+start: 2026-12-14 09:51:37
+minutes: 7.01
+status: ok
+chain_n: 0/0/0/1000
+rhat_mu: 1.043
+rhat_alpha: 1.185
+rhat_alpha_q99: 1.016
+stop_rule_value: 1.043
+stop_rule_met: TRUE
+culls: 0
+end: 2026-12-14 09:58:44

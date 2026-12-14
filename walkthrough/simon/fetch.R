@@ -1,24 +1,22 @@
 ## Download only the files the Simon walkthrough needs from the Zenodo data record (10.5281/zenodo.24195629), as byte
 ## ranges of its tar bundles, into the archive root. Every file is checked against MANIFEST.csv (size, MD5 and, where
 ## R has tools::sha256sum, SHA-256) before it is moved into place. Existing files are verified, never overwritten.
-##   Rscript walkthrough/simon/fetch.R [set ...]      sets: redraw (default, ~170 MB), refit (+8 MB), compare (+237 MB)
+##   Rscript walkthrough/simon/fetch.R [set or file id ...]   sets: redraw (default, ~170 MB), refit (+8 MB), compare
+##   (+237 MB); or single files by their MANIFEST.csv id, e.g. data (the Simon trials, 1.2 MB)
 ## Needs the curl command-line tool. Writes walkthrough/simon/output/fetch-log.csv.
 HERE <- dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))))
 ROOT <- normalizePath(Sys.getenv("CC_ROOT", file.path(HERE, "..", "..")), mustWork = TRUE)
 RECORD <- "https://zenodo.org/api/records/24195629/files/%s/content"      # the pinned version of the data record
 sets <- commandArgs(TRUE); if (!length(sets)) sets <- "redraw"
 M <- read.csv(file.path(HERE, "MANIFEST.csv"), stringsAsFactors = FALSE, colClasses = c(bytes = "numeric", offset = "numeric"))
-bad <- setdiff(sets, M$set); if (length(bad)) stop("unknown set(s): ", paste(bad, collapse = ", "), "; use ", paste(unique(M$set), collapse = ", "))
+bad <- setdiff(sets, c(M$set, M$id)); if (length(bad)) stop("unknown set or file id: ", paste(bad, collapse = ", "), "; sets are ", paste(unique(M$set), collapse = ", "))
 if (!nzchar(Sys.which("curl"))) stop("the curl command-line tool is needed")
 has_sha <- exists("sha256sum", asNamespace("tools"))
-digest_ok <- function(f, m) {
-  got <- c(bytes = file.size(f), md5 = unname(tools::md5sum(f)),
-           sha256 = if (has_sha) unname(tools::sha256sum(f)) else NA)
-  c(size_ok = got[["bytes"]] == m$bytes, md5_ok = got[["md5"]] == m$md5,
-    sha256_ok = if (has_sha) got[["sha256"]] == m$sha256 else NA)
-}
+digest_ok <- function(f, m)
+  c(size_ok = isTRUE(as.numeric(file.size(f)) == m$bytes), md5_ok = isTRUE(unname(tools::md5sum(f)) == m$md5),
+    sha256_ok = if (has_sha) isTRUE(unname(tools::sha256sum(f)) == m$sha256) else NA)
 log <- list(); out <- file.path(HERE, "output"); dir.create(out, showWarnings = FALSE)
-for (i in which(M$set %in% sets)) {
+for (i in which(M$set %in% sets | M$id %in% sets)) {
   m <- M[i, ]; dest <- file.path(ROOT, m$path); t0 <- Sys.time()
   if (file.exists(dest)) {
     ok <- digest_ok(dest, m)

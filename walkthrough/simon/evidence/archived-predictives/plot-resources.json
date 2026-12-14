@@ -1,0 +1,28 @@
+{
+  "step": "plot",
+  "command": [
+    "Rscript",
+    "--vanilla",
+    "archive/code/07_figures/plot_mech_null.R",
+    "RDM_ViSi",
+    "Simon",
+    "Simon"
+  ],
+  "wall_cap_seconds": 600,
+  "timed_out": false,
+  "exit_code": 0,
+  "wall_seconds": 281.48841750063,
+  "user_cpu_seconds": 259.952852,
+  "system_cpu_seconds": 13.503122,
+  "max_rss_bytes": 5842386944,
+  "rss_note": "OS child-resource report; not a measured sum of concurrent worker peaks",
+  "environment": {
+    "R_PROFILE_USER": "/dev/null",
+    "R_ENVIRON_USER": "/dev/null",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "CC_ROOT": "<review folder>/archive",
+    "CC_FIGURES": "<review folder>/outputs"
+  }
+}

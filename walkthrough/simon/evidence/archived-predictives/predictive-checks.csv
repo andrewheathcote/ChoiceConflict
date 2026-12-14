@@ -1,0 +1,4 @@
+"condition","rows","draws","participants","design_counts_match","rt_NA","rt_infinite","rt_nonpositive","response_NA","seed","first_posterior_index","last_posterior_index","ordinary_stored_difference"
+"full",5088400,100,518,TRUE,0,0,0,0,42,1,6402,0
+"Vi_zero",5088400,100,518,TRUE,0,0,0,0,42,1,6402,NA
+"Si_zero",5088400,100,518,TRUE,0,0,0,0,42,1,6402,NA

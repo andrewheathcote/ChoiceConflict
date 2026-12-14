@@ -1,0 +1,115 @@
+{
+  "chains": 6,
+  "participants": 518,
+  "subject_parameters": 8,
+  "R": "R version 4.6.0 (2026-04-24)",
+  "posterior_version": "1.7.0",
+  "stage_counts": [
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ]
+  ],
+  "diagnostic_stage": "sample",
+  "diagnostic_draws_per_chain": [1000, 1000, 1000, 1000, 1000, 1000],
+  "note": "Controlled historical criteria on current DMC2; separate independent rank diagnostics. No posterior-reproduction claim from process success.",
+  "group": {
+    "quantities": 44,
+    "rhat_max": 1.0531,
+    "rhat_over_1_01": 36,
+    "rhat_over_1_1": 0,
+    "ess_bulk_min": 101.2045,
+    "ess_tail_min": 235.0893,
+    "ess_bulk_under_400": 31,
+    "ess_tail_under_400": 17,
+    "diagnostic_NA": 0
+  },
+  "mechanism_coordinates": [
+    {
+      "variable": "mu:v_iMd",
+      "mean": -2.0381,
+      "median": -2.037,
+      "sd": 0.0356,
+      "rhat": 1.0086,
+      "ess_bulk": 787.2874,
+      "ess_tail": 1955.0921,
+      "mcse_mean": 0.0013,
+      "mcse_over_sd": 0.0357
+    },
+    {
+      "variable": "mu:s_iMd",
+      "mean": -0.2435,
+      "median": -0.2436,
+      "sd": 0.0079,
+      "rhat": 1.0031,
+      "ess_bulk": 1362.0194,
+      "ess_tail": 3126.176,
+      "mcse_mean": 0.0002,
+      "mcse_over_sd": 0.0271
+    }
+  ],
+  "mechanism_note": "These are sampled hierarchical coordinates, not population-average natural-scale effects.",
+  "subject": {
+    "quantities": 4144,
+    "rhat_max": 1.0814,
+    "rhat_over_1_01": 97,
+    "rhat_over_1_1": 0,
+    "ess_bulk_min": 51.6466,
+    "ess_tail_min": 38.3946,
+    "ess_bulk_under_400": 28,
+    "ess_tail_under_400": 50,
+    "diagnostic_NA": 0
+  },
+  "historical": {
+    "mu_max": 1.0303,
+    "alpha_max": 1.1221,
+    "alpha_q99": 1.0164,
+    "value": 1.0303,
+    "paper_rule_met": true
+  },
+  "status": "sample diagnostics assessed on all six chains"
+}

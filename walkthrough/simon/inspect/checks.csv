@@ -1,0 +1,76 @@
+"group","check","expected","observed","pass"
+"identity","inputs/data/Simon/dat.RData size","1228033","1228033",TRUE
+"identity","inputs/data/Simon/dat.RData MD5","d86f215e010579d45a89357fe730a1cf","d86f215e010579d45a89357fe730a1cf",TRUE
+"identity","inputs/data/Simon/dat.RData SHA-256","2580b7fa511f08af07cca673b3a91bbe05b9083b47b0854fa41a759433113dcf","2580b7fa511f08af07cca673b3a91bbe05b9083b47b0854fa41a759433113dcf",TRUE
+"identity","inputs/specs/Simon_RDM_ViSi.rds size","306471","306471",TRUE
+"identity","inputs/specs/Simon_RDM_ViSi.rds MD5","5d03a32338509790902ebb7ee9eea1ed","5d03a32338509790902ebb7ee9eea1ed",TRUE
+"identity","inputs/specs/Simon_RDM_ViSi.rds SHA-256","e1922ca1fe7e26f257a3d48cb8faaf9a4ef1ffcd563fcbf922040e5c811f8112","e1922ca1fe7e26f257a3d48cb8faaf9a4ef1ffcd563fcbf922040e5c811f8112",TRUE
+"identity","derived/tables/display_jm.csv size","42127","42127",TRUE
+"identity","derived/tables/display_jm.csv MD5","cfd164f6e060b108cf6c4a59afbb0b00","cfd164f6e060b108cf6c4a59afbb0b00",TRUE
+"identity","derived/tables/display_jm.csv SHA-256","f50006dac6e25f618df8ca483e07ac584586f72213ad850ccd3aa027798cb680","f50006dac6e25f618df8ca483e07ac584586f72213ad850ccd3aa027798cb680",TRUE
+"identity","derived/tables/FITS.csv size","83176","83176",TRUE
+"identity","derived/tables/FITS.csv MD5","4774ff3a9217b9c2fece661536155fe8","4774ff3a9217b9c2fece661536155fe8",TRUE
+"identity","derived/tables/FITS.csv SHA-256","2e0771ef73e877983406c43334bfa0e19ad50546acf32e483f84350fa47880a0","2e0771ef73e877983406c43334bfa0e19ad50546acf32e483f84350fa47880a0",TRUE
+"identity","derived/pp_raw/Simon_RDM_ViSi_jm_subj.rds size","53486856","53486856",TRUE
+"identity","derived/pp_raw/Simon_RDM_ViSi_jm_subj.rds MD5","b8b4d28635e97ed6b9381405355a3e81","b8b4d28635e97ed6b9381405355a3e81",TRUE
+"identity","derived/pp_raw/Simon_RDM_ViSi_jm_subj.rds SHA-256","09e111020c6575416a629b2237ca59d5bebf067c6fa1813fb4b1b8bdcbcf84eb","09e111020c6575416a629b2237ca59d5bebf067c6fa1813fb4b1b8bdcbcf84eb",TRUE
+"identity","derived/pp_null/Simon_RDM_ViSi_jm_v_iMd0.rds size","53477667","53477667",TRUE
+"identity","derived/pp_null/Simon_RDM_ViSi_jm_v_iMd0.rds MD5","45d30d811fc7a22eb5493cdd2e174512","45d30d811fc7a22eb5493cdd2e174512",TRUE
+"identity","derived/pp_null/Simon_RDM_ViSi_jm_v_iMd0.rds SHA-256","6d110b08f24dd5ccc88b7e3afd984089c2d03d2802aa3fa5eff2001c0b829258","6d110b08f24dd5ccc88b7e3afd984089c2d03d2802aa3fa5eff2001c0b829258",TRUE
+"identity","derived/pp_null/Simon_RDM_ViSi_jm_s_iMd0.rds size","53489312","53489312",TRUE
+"identity","derived/pp_null/Simon_RDM_ViSi_jm_s_iMd0.rds MD5","33dc17f5f47557fcc7e28fb2e84b1087","33dc17f5f47557fcc7e28fb2e84b1087",TRUE
+"identity","derived/pp_null/Simon_RDM_ViSi_jm_s_iMd0.rds SHA-256","4379efc3ddfa8d08b4b0d868f28eecd67d05c2addc6b9b348f5e660fad3b4011","4379efc3ddfa8d08b4b0d868f28eecd67d05c2addc6b9b348f5e660fad3b4011",TRUE
+"identity","builds/EMC2_3c1bcaf1.tar.gz size","8324411","8324411",TRUE
+"identity","builds/EMC2_3c1bcaf1.tar.gz MD5","0e7043272101f7e85d4de0831eadc7f2","0e7043272101f7e85d4de0831eadc7f2",TRUE
+"identity","builds/EMC2_3c1bcaf1.tar.gz SHA-256","b0e8af0a54176e42d284f061df3eff93ebba28f945d67a1a07fc84947571d08a","b0e8af0a54176e42d284f061df3eff93ebba28f945d67a1a07fc84947571d08a",TRUE
+"build","predictive build installed (lib/3c1bcaf1/EMC2_SHA.txt)","3c1bcaf1e2541a007c7057966a6bd663788ad0b7","3c1bcaf1e2541a007c7057966a6bd663788ad0b7",TRUE
+"build","installed EMC2 loads","TRUE","TRUE",TRUE
+"spec","variant","RDM_ViSi","RDM_ViSi",TRUE
+"spec","subject parameters","B     B_lRd v     v_lMd v_iMd s_lMd s_iMd t0   ","B     B_lRd v     v_lMd v_iMd s_lMd s_iMd t0   ",TRUE
+"spec","formulas","B ~ lR      v ~ lM + iM s ~ lM + iM t0 ~ 1      A ~ 1      ","B ~ lR      v ~ lM + iM s ~ lM + iM t0 ~ 1      A ~ 1      ",TRUE
+"spec","constants (s on log scale, A on log scale)","   0 -Inf","   0 -Inf",TRUE
+"spec","pre-transform: v_iMd sampled on the log scale (order restriction)","exp","exp",TRUE
+"spec","v iM contrast (mismatch, match) = (-1/2, 1/2)","-0.5  0.5","-0.5  0.5",TRUE
+"spec","s iM contrast (mismatch, match) = (1/2, -1/2)"," 0.5 -0.5"," 0.5 -0.5",TRUE
+"spec","prior means 0","0 0 0 0 0 0 0 0","0 0 0 0 0 0 0 0",TRUE
+"spec","prior covariance identity","1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1","1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1",TRUE
+"spec","prior v and A","2.0 0.3 0.3 0.3 0.3 0.3 0.3 0.3 0.3","2.0 0.3 0.3 0.3 0.3 0.3 0.3 0.3 0.3",TRUE
+"spec","RT resolution 1/60 s","0.01666667","0.01666667",TRUE
+"spec","chains","6","6",TRUE
+"data","trials","50884","50884",TRUE
+"data","participants","518","518",TRUE
+"data","colour (RS), position (IS), response levels","blue red  blue red  blue red ","blue red  blue red  blue red ",TRUE
+"data","RTs finite and positive","TRUE","TRUE",TRUE
+"predictive","fit label of the spec (FITS.csv)","Simon_RDM_ViSi","Simon_RDM_ViSi",TRUE
+"knockout","Vi null on the sampled scale: v_iMd = -Inf, so exp(v_iMd) = 0","-Inf","-Inf",TRUE
+"knockout","Si null on the sampled scale: s_iMd = 0, so the log-sd difference is 0","0","0",TRUE
+"predictive full","label","Simon_RDM_ViSi_jm","Simon_RDM_ViSi_jm",TRUE
+"predictive full","made by the predictive build","TRUE","TRUE",TRUE
+"predictive full","seed","42","42",TRUE
+"predictive full","draws","100","100",TRUE
+"predictive full","rows = 100 x trials","5088400","5088400",TRUE
+"predictive full","every draw has the observed participant x colour x position counts","TRUE","TRUE",TRUE
+"predictive full","responses valid","TRUE","TRUE",TRUE
+"predictive full","RTs finite and positive","TRUE","TRUE",TRUE
+"predictive full","same 100 posterior draws as the full model","TRUE","TRUE",TRUE
+"predictive full","fixed parameter","none","none",TRUE
+"predictive Vi0","label","Simon_RDM_ViSi_jm","Simon_RDM_ViSi_jm",TRUE
+"predictive Vi0","made by the predictive build","TRUE","TRUE",TRUE
+"predictive Vi0","seed","42","42",TRUE
+"predictive Vi0","draws","100","100",TRUE
+"predictive Vi0","rows = 100 x trials","5088400","5088400",TRUE
+"predictive Vi0","every draw has the observed participant x colour x position counts","TRUE","TRUE",TRUE
+"predictive Vi0","responses valid","TRUE","TRUE",TRUE
+"predictive Vi0","RTs finite and positive","TRUE","TRUE",TRUE
+"predictive Vi0","same 100 posterior draws as the full model","TRUE","TRUE",TRUE
+"predictive Vi0","fixed parameter","-Inf","-Inf",TRUE
+"predictive Si0","label","Simon_RDM_ViSi_jm","Simon_RDM_ViSi_jm",TRUE
+"predictive Si0","made by the predictive build","TRUE","TRUE",TRUE
+"predictive Si0","seed","42","42",TRUE
+"predictive Si0","draws","100","100",TRUE
+"predictive Si0","rows = 100 x trials","5088400","5088400",TRUE
+"predictive Si0","every draw has the observed participant x colour x position counts","TRUE","TRUE",TRUE
+"predictive Si0","responses valid","TRUE","TRUE",TRUE
+"predictive Si0","RTs finite and positive","TRUE","TRUE",TRUE
+"predictive Si0","same 100 posterior draws as the full model","TRUE","TRUE",TRUE
+"predictive Si0","fixed parameter","0","0",TRUE

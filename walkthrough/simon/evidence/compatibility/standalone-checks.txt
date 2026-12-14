@@ -1,0 +1,4 @@
+list(standalone_score_max_differences = c(full = 0, Vi_zero = 0, 
+Si_zero = 0), old_namespace_loaded = FALSE, no_samples_fitted = TRUE, 
+    explicit_prior_matches = TRUE, participants = 518, parameters = 8, 
+    chains = 6)

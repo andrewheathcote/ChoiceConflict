@@ -1,0 +1,107 @@
+{
+  "commit": "2542b2b611886c0ee5b10089eb4ee22375f65b77",
+  "seed": 131447,
+  "participants": 518,
+  "trials": 50884,
+  "subject_parameters": 8,
+  "chains": 6,
+  "cores_per_chain": 1,
+  "cores_for_chains": 6,
+  "rt_resolution": 0.01666666666667,
+  "max_tries": 40,
+  "checkpoint_minutes": 1,
+  "stop_criteria": {
+    "preburn": {
+      "iter": 50
+    },
+    "burn": {
+      "mean_gd": 1.1,
+      "omit_mpsrf": true,
+      "selection": ["alpha", "mu"]
+    },
+    "adapt": {
+      "min_unique": 150
+    },
+    "sample": {
+      "iter": 1000,
+      "max_gd": 1.1,
+      "gd_quantile": 0.99,
+      "omit_mpsrf": true,
+      "selection": ["alpha", "mu"]
+    }
+  },
+  "prior": {
+    "theta_mu_mean": [0, 0, 0, 0, 0, 0, 0, 0],
+    "theta_mu_var": [
+      [1, 0, 0, 0, 0, 0, 0, 0],
+      [0, 1, 0, 0, 0, 0, 0, 0],
+      [0, 0, 1, 0, 0, 0, 0, 0],
+      [0, 0, 0, 1, 0, 0, 0, 0],
+      [0, 0, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 0, 0, 1, 0, 0],
+      [0, 0, 0, 0, 0, 0, 1, 0],
+      [0, 0, 0, 0, 0, 0, 0, 1]
+    ],
+    "v": 2,
+    "A": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+  },
+  "R": "R version 4.6.0 (2026-04-24)",
+  "EMC2_loaded": false,
+  "status": "returned",
+  "fit_seconds": 551.47180891037,
+  "stage_counts": [
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ],
+    [
+      {
+        "preburn": 0,
+        "burn": 0,
+        "adapt": 0,
+        "sample": 1000
+      }
+    ]
+  ],
+  "recorded_rule": 1.0303,
+  "mu_max": 1.0303,
+  "alpha_max": 1.122053809544,
+  "alpha_q99": 1.016418960497,
+  "rule_met": true
+}

@@ -1,0 +1,23 @@
+{
+  "step": "check",
+  "command": [
+    "Rscript",
+    "--vanilla",
+    "check_predictives.R"
+  ],
+  "wall_cap_seconds": 120,
+  "timed_out": false,
+  "exit_code": 0,
+  "wall_seconds": 11.675804584287107,
+  "user_cpu_seconds": 10.838574,
+  "system_cpu_seconds": 0.272816,
+  "max_rss_bytes": 1004896256,
+  "rss_note": "OS child-resource report; not a measured sum of concurrent worker peaks",
+  "environment": {
+    "R_PROFILE_USER": "/dev/null",
+    "R_ENVIRON_USER": "/dev/null",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

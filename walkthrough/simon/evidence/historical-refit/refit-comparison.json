@@ -1,0 +1,112 @@
+{
+  "mechanism_coordinates": [
+    {
+      "variable": "mu:v_iMd",
+      "new_mean": -2.03782062575253,
+      "reference_mean": -2.04112212065408,
+      "mean_difference": 0.0033014949015499617,
+      "difference_over_pooled_posterior_sd": 0.08901404795766471,
+      "difference_over_combined_MCSE": 1.4711324699197017,
+      "posterior_sd_ratio": 0.9685513379381715,
+      "new_rhat": 1.00490321069265,
+      "reference_rhat": 1.00795492681622,
+      "new_ess_bulk": 625.289564922149,
+      "reference_ess_bulk": 484.869883785951,
+      "new_mcse_mean": 0.00145842397130223,
+      "reference_mcse_mean": 0.00170568764672431
+    },
+    {
+      "variable": "mu:s_iMd",
+      "new_mean": -0.243617431937728,
+      "reference_mean": -0.243294907287851,
+      "mean_difference": -0.000322524649877004,
+      "difference_over_pooled_posterior_sd": -0.0412593322754125,
+      "difference_over_combined_MCSE": -1.1315101917930928,
+      "posterior_sd_ratio": 0.9680377017240532,
+      "new_rhat": 1.00428160665188,
+      "reference_rhat": 1.00610457222132,
+      "new_ess_bulk": 1613.3346697762,
+      "reference_ess_bulk": 1421.99001532846,
+      "new_mcse_mean": 0.00019175212974283,
+      "reference_mcse_mean": 0.000210899053728881
+    }
+  ],
+  "largest_standardised_group_mean_differences": [
+    {
+      "variable": "Sigma:v_iMd.v",
+      "new_mean": -0.026629848128062,
+      "reference_mean": -0.0163311547513959,
+      "mean_difference": -0.010298693376666099,
+      "difference_over_pooled_posterior_sd": -0.3243268823246354,
+      "difference_over_combined_MCSE": -2.9461807949830936,
+      "posterior_sd_ratio": 0.941354485828069,
+      "new_rhat": 1.04910525097511,
+      "reference_rhat": 1.01928234862288,
+      "new_ess_bulk": 147.636240081582,
+      "reference_ess_bulk": 180.383168056332,
+      "new_mcse_mean": 0.00251167940783889,
+      "reference_mcse_mean": 0.00243120183543319
+    },
+    {
+      "variable": "Sigma:v_iMd.v_lMd",
+      "new_mean": 0.12734622049262,
+      "reference_mean": 0.109449845207285,
+      "mean_difference": 0.01789637528533501,
+      "difference_over_pooled_posterior_sd": 0.3050534031730112,
+      "difference_over_combined_MCSE": 2.5146982030098934,
+      "posterior_sd_ratio": 0.9402242496588974,
+      "new_rhat": 1.05319925660142,
+      "reference_rhat": 1.02073931978025,
+      "new_ess_bulk": 106.969360216362,
+      "reference_ess_bulk": 175.729494065873,
+      "new_mcse_mean": 0.00546822222594244,
+      "reference_mcse_mean": 0.00455478785509874
+    },
+    {
+      "variable": "Sigma:s_iMd.B",
+      "new_mean": 0.00930189490133916,
+      "reference_mean": 0.00881312469416689,
+      "mean_difference": 0.0004887702071722701,
+      "difference_over_pooled_posterior_sd": 0.19247315299040435,
+      "difference_over_combined_MCSE": 2.5182214852398537,
+      "posterior_sd_ratio": 1.0007270949106766,
+      "new_rhat": 1.00838965921571,
+      "reference_rhat": 1.02313164014323,
+      "new_ess_bulk": 414.101616782583,
+      "reference_ess_bulk": 290.502876086989,
+      "new_mcse_mean": 0.000124466511064651,
+      "reference_mcse_mean": 0.000148930659279807
+    },
+    {
+      "variable": "Sigma:s_iMd.v_iMd",
+      "new_mean": -0.0327290725275183,
+      "reference_mean": -0.0318602281762977,
+      "mean_difference": -0.0008688443512205948,
+      "difference_over_pooled_posterior_sd": -0.1543484029827419,
+      "difference_over_combined_MCSE": -2.0539355714752205,
+      "posterior_sd_ratio": 1.0619294996786859,
+      "new_rhat": 1.01385513883749,
+      "reference_rhat": 1.02306849787122,
+      "new_ess_bulk": 313.602606610506,
+      "reference_ess_bulk": 420.505988484958,
+      "new_mcse_mean": 0.000328799155815634,
+      "reference_mcse_mean": 0.000266143399691198
+    },
+    {
+      "variable": "Sigma:t0.s_iMd",
+      "new_mean": -0.012371927886523,
+      "reference_mean": -0.0119837842405637,
+      "mean_difference": -0.00038814364595930045,
+      "difference_over_pooled_posterior_sd": -0.13460700443878137,
+      "difference_over_combined_MCSE": -1.721785936437888,
+      "posterior_sd_ratio": 1.0262585479864426,
+      "new_rhat": 1.01429151418505,
+      "reference_rhat": 1.0176488638393,
+      "new_ess_bulk": 336.972750150853,
+      "reference_ess_bulk": 315.002741098252,
+      "new_mcse_mean": 0.000158745133279325,
+      "reference_mcse_mean": 0.000160059505303125
+    }
+  ],
+  "note": "Descriptive comparison of sampled coordinates and covariance entries, not natural-scale population effects or a global equivalence test. MCSE-based contrasts require adequately mixed stationary chains; residual convergence limitations can invalidate an apparent z score."
+}

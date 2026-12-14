@@ -1,0 +1,17 @@
+{
+  "wall_cap_seconds": 900,
+  "fit_process_wall_seconds": 555.8392773754895,
+  "exit_code": 0,
+  "timed_out": false,
+  "user_cpu_seconds": 2666.511108,
+  "system_cpu_seconds": 8.062209,
+  "max_rss_bytes": 5359566848,
+  "backup_exists": true,
+  "working_exists": true,
+  "scope": "one fresh current-DMC2 full-cohort fit; no automatic continuation",
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

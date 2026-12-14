@@ -1,0 +1,8 @@
+commit=2542b2b611886c0ee5b10089eb4ee22375f65b77
+package=DMC2 1.0.0
+file=DMC2_2542b2b6.tar.gz
+bytes=16693458
+md5=5b48c2fcdea239732942bb8f3a40e3cf
+sha256=fe77ae33898fc84b1584f83614fa8086b1bf41f6a5c2fe535182966e299d4a96
+made_with=git archive --format=tar --prefix=DMC2/ 2542b2b611886c0ee5b10089eb4ee22375f65b77 | gzip -n
+made_on=2026-12-14

@@ -1,0 +1,4 @@
+"condition","subject_fixture_cases","old_fitting_vs_current_max","old_prediction_vs_current_max","current_R_vs_compiled_max","migrated_vs_rebuilt_current_max","full_dataset_delta_max"
+"full",3626,1.70505956020861e-08,1.70505956020861e-08,1.56319401867222e-13,0,2.58721535750794e-07
+"Vi_zero",3626,1.58349102719058e-08,1.58349102719058e-08,3.37507799486048e-13,0,3.94973947104305e-07
+"Si_zero",3626,1.95746281406173e-08,1.95746281406173e-08,8.38440428196918e-13,0,3.06808837002848e-07

@@ -1,0 +1,30 @@
+{
+  "command": [
+    "Rscript",
+    "--vanilla",
+    "archive/code/02_fit/fit.R",
+    "Simon_RDM_ViSi",
+    "jm",
+    "6",
+    "6"
+  ],
+  "wall_cap_seconds": 900,
+  "fit_process_wall_seconds": 427.36243612505496,
+  "exit_code": 0,
+  "timed_out": false,
+  "user_cpu_seconds": 1971.326787,
+  "system_cpu_seconds": 10.108134,
+  "max_rss_bytes": 5650055168,
+  "backup_exists": true,
+  "working_checkpoint_exists": true,
+  "environment": {
+    "R_PROFILE_USER": "/dev/null",
+    "R_ENVIRON_USER": "/dev/null",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "CC_ROOT": "<review folder>/archive",
+    "CC_REFITS": "<review folder>/refit-15min"
+  },
+  "note": "Process exit/status/stopping rule are checked separately; no automatic continuation."
+}
