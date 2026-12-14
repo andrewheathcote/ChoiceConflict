@@ -3,7 +3,9 @@
 ## Checks R's version, the command-line tools the routes call (curl; a POSIX sh for the install scripts; the compiler R
 ## is configured with), and the R packages the builds import or link to, read from each build's own DESCRIPTION (in its
 ## source tarball, so run fetch.R first for B and C, and give --dmc2 for D and E; without a tarball the packages listed
-## here on 14 December 2026 are used). Exits with status 1 if anything is missing.
+## here on 14 December 2026 are used). Exits with status 1 if anything required is missing. SHA-256 support
+## (tools::sha256sum, R >= 4.5.0) is optional: without it the script prints an "info" line saying that files are checked
+## by size and MD5 only, and still exits with status 0. It is not counted as a need.
 HERE <- dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))))
 ROOT <- normalizePath(Sys.getenv("CC_ROOT", file.path(HERE, "..", "..")), mustWork = TRUE)
 a <- commandArgs(TRUE); i <- match("--dmc2", a)
@@ -25,8 +27,11 @@ need <- list(); rows <- list()
 add <- function(what, ok, note = "") { rows[[length(rows) + 1]] <<- data.frame(need = what, ok = ok, note = note)
   cat(sprintf("%-8s %s%s\n", if (ok) "ok" else "MISSING", what, if (nzchar(note)) paste0("  (", note, ")") else "")) }
 add(sprintf("R >= 4.4 (this is %s)", getRversion()), getRversion() >= "4.4.0")
-add("SHA-256 checks (R >= 4.5.0)", exists("sha256sum", asNamespace("tools")),
-    if (exists("sha256sum", asNamespace("tools"))) "" else "older R: fetch.R and check_inputs.R check size and MD5 only")
+## Optional capability, reported but not counted: SHA-256 adds a third check to the size and MD5 checks of every file.
+has_sha <- exists("sha256sum", asNamespace("tools"))
+cat(if (has_sha) "info     SHA-256 checks available (tools::sha256sum): files are checked by size, MD5 and SHA-256\n" else
+    paste("info     SHA-256 checks unavailable (tools::sha256sum needs R >= 4.5.0): optional; fetch.R and check_inputs.R",
+          "check every file by size and MD5 only, and the build guards' MD5 checks are unchanged\n"))
 if (any(routes %in% c("B", "C"))) add("curl command-line tool (fetch.R)", nzchar(Sys.which("curl")))
 add("POSIX sh (builds/install_builds.sh, current/install_dmc2.sh)", nzchar(Sys.which("sh")),
     if (.Platform$OS.type == "windows") "Windows is untested: use the sh of Rtools or Git for Windows" else "")
@@ -41,6 +46,6 @@ if ("E" %in% routes) need[["fit_current.R"]] <- list(deps = "jsonlite", from = "
 have <- rownames(installed.packages())
 for (k in names(need)) for (p in need[[k]]$deps) add(sprintf("R package %s (for %s)", p, k), p %in% have, need[[k]]$from)
 miss <- sum(!vapply(rows, function(r) r$ok, TRUE))
-cat(sprintf("\n%d needs checked for route(s) %s on %s, %d missing\n", length(rows), paste(routes, collapse = ", "),
-            R.version$platform, miss))
+cat(sprintf("\n%d needs checked for route(s) %s on %s, %d missing; files checked by %s\n", length(rows),
+            paste(routes, collapse = ", "), R.version$platform, miss, if (has_sha) "size, MD5 and SHA-256" else "size and MD5 only"))
 if (miss) { cat("install missing R packages from CRAN with install.packages(); the versions used here are in inspect/package-versions.csv (README.md, section 9)\n"); quit(status = 1) }

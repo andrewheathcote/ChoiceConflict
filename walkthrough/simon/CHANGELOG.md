@@ -2,6 +2,15 @@
 
 Versioned separately from the paper archive: the archive's releases (v1.3 is the paper baseline) are unchanged.
 
+## 0.2.1 (2026-12-14, draft for review; answers R1 of the Codex re-review of 0.2.0)
+
+- `check_prereqs.R`: SHA-256 support (`tools::sha256sum`, R >= 4.5.0) is an optional capability, as README.md says,
+  not a need. It is reported on an `info` line (without it: files are checked by size and MD5 only) and is no longer
+  counted, so the script exits with status 0 when every required tool and package is present (53 needs for routes
+  B, C, D and E, was 54). Missing required tools or packages still give status 1. No check in `fetch.R`,
+  `check_inputs.R` or the build guards changed.
+- README.md: the prerequisites section says so.
+
 ## 0.2.0 (2026-12-14, draft for review; answers the Codex review of 0.1.0)
 
 - Build identity (M1): new `guard.R` checks that the EMC2 or DMC2 namespace actually loaded is the intended build

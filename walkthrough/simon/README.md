@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Walkthrough version** | 0.2.0 (draft for review; `VERSION`, `CHANGELOG.md`) |
+| **Walkthrough version** | 0.2.1 (draft for review; `VERSION`, `CHANGELOG.md`) |
 | **Paper baseline** | ChoiceConflict release v1.3, commit `2d503a55c828f99e817bbeab123fb2547d85ee22`; software record [10.5281/zenodo.24200683](https://doi.org/10.5281/zenodo.24200683), data record [10.5281/zenodo.24195629](https://doi.org/10.5281/zenodo.24195629). Nothing in the baseline is changed by this folder. |
 | **Model** | `Simon_RDM_ViSi` (fit label `Simon_RDM_ViSi_jm`): racing diffusion model with the Vi and Si conflict mechanisms; 518 participants, 50,884 trials, 8 parameters per participant, 6 chains |
 | **Builds** | original fit EMC2 `d0b6cf0b`; predictives and figure EMC2 `3c1bcaf1`; current route DMC2 1.0.0 at `2542b2b6` (full hashes under "Versions") |
@@ -186,10 +186,12 @@ a promise for other hardware.
   has not been tested: the install scripts need a POSIX `sh` (for example the one in Rtools or Git for Windows).
 - **Tools.** R ≥ 4.4 with a C++17 compiler (to install the builds), the `curl` command-line tool (routes B and C, for
   `fetch.R`) and a POSIX `sh` (`builds/install_builds.sh`, `current/install_dmc2.sh`). With R ≥ 4.5.0 files are checked
-  by size, MD5 and SHA-256; with older R, `fetch.R` and `check_inputs.R` check size and MD5 only, and say so.
+  by size, MD5 and SHA-256; with older R, `fetch.R` and `check_inputs.R` check size and MD5 only, and say so. SHA-256
+  is optional: `check_prereqs.R` reports its absence as information, not as a missing need.
 - **R packages.** The CRAN packages each build imports or links to, plus `posterior` and `jsonlite` for the diagnostics
   (routes C and E). `Rscript --vanilla walkthrough/simon/check_prereqs.R B C D E --dmc2 <DMC2 tarball>` lists what is
-  missing for the routes named (it installs nothing).
+  missing for the routes named (it installs nothing) and exits with status 1 only if a required tool or package is
+  missing.
 - **Fresh processes.** Run every script with `Rscript --vanilla`, as below, so that no startup profile or site file can
   load a package first. Scripts that use a build load it through `guard.R`, which fails if the EMC2 or DMC2 namespace
   actually in use is not the intended build: it checks that the package was not already loaded from elsewhere, that the
